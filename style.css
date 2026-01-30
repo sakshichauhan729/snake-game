@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #0f172a;
+    --game-bg: #1e293b;
+    --accent: #22d3ee;
+    --snake-color: #34d399;
+    --food-color: #f472b6;
+    --text-color: #f8fafc;
+    --overlay-bg: rgba(15, 23, 42, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.ui-header {
+    width: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+.scores {
+    display: flex;
+    gap: 20px;
+}
+
+.score-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-card .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.score-card span:not(.label) {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.canvas-wrapper {
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    border-radius: 16px; /* slightly rounded corners for container */
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+canvas {
+    background-color: var(--game-bg);
+    display: block;
+    /* Grid pattern background effect via CSS/Image or just simple color. Let's stick to simple for now but maybe add a subtle gradient if needed. */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.overlay-content {
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.overlay h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: var(--snake-color);
+    text-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
+}
+
+.overlay p {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-family: inherit;
+    font-weight: 700;
+    background: var(--accent);
+    border: none;
+    border-radius: 50px;
+    color: var(--bg-color);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+}
+
+.controls-hint {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

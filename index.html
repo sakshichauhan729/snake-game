@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="ui-header">
+            <div class="title">NEON SNAKE</div>
+            <div class="scores">
+                <div class="score-card">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-card">
+                    <span class="label">BEST</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            
+            <div id="start-screen" class="overlay active">
+                <div class="overlay-content">
+                    <h1>SNAKE</h1>
+                    <p>Press any key to start</p>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="overlay">
+                <div class="overlay-content">
+                    <h1>GAME OVER</h1>
+                    <p class="final-score">Score: <span id="final-score-val">0</span></p>
+                    <button id="restart-btn">Play Again</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-hint">Use Arrow Keys to Move</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
